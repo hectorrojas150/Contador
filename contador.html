@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Temporizador Ascendente</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f9d1d1, #d1e8f9);
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    }
+    #contador {
+      font-size: 8rem;
+      font-weight: bold;
+      color: #333;
+      padding: 30px 60px;
+      border-radius: 30px;
+      background: white;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+      animation: aparecer 0.5s ease-in-out;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div id="contador">0</div>
+
+  <script>
+    let tiempo = 0;
+    const contador = document.getElementById("contador");
+
+    const interval = setInterval(() => {
+      tiempo++;
+      contador.textContent = tiempo;
+      contador.style.animation = "none";
+      contador.offsetHeight; // reinicia animación
+      contador.style.animation = "aparecer 0.5s ease-in-out";
+
+      if (tiempo === 20) {
+        clearInterval(interval);
+        contador.style.color = "#e63946"; // cambia a rojo al finalizar
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
